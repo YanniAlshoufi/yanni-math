@@ -1,10 +1,10 @@
 # Project Description
 
-This is a fullstack mathematics CAD application that is built to run on the web. It is built out of three parts, the actual engine (in SageMath and Flask), the math editor (as a bunch of NextJS components), and a tokenizer/parser that takes in the editor's input in some way and then uses the engine to compute the result, which is shown again by the editor.
+This is a fullstack mathematics CAD application that is built to run on the web. It is built out of three parts, the actual engine (in SageMath and Flask), the math editor (as a bunch of Next.js components), and a tokenizer/parser that takes in the editor's input in some way and then uses the engine to compute the result, which is shown again by the editor.
 
 ## Project Structure
 
-The entire project is a python module and a NextJS app at the same time.
+The entire project is a python module and a Next.js app at the same time.
 
 This is not the full structure, but the most important parts of it:
 
@@ -14,9 +14,9 @@ This is not the full structure, but the most important parts of it:
 
 ### Web App
 
-- /src/ - The source code of the NextJS app.
+- /src/ - The source code of the Next.js app.
 
-- /src/app/ - The app router of the next app. The app contains all the navigational pages and also the editor as a bunch of components.
+- /src/app/ - The app router of the Next.js app. The app contains all the navigational pages and also the editor as a bunch of components.
 - /src/app/\_editor/ - Contains the components of the editor and is not linked to a specific page. This is where the editor is built.
 
 - /src/server/api/routers/ - Defines the actual tRPC routers. This is where the actual endpoint definition is done! When I mention "routers", I mostly am talking about the ones in this directory.
@@ -52,5 +52,5 @@ This is not the full structure, but the most important parts of it:
 - When the user uses a so-called "symbolic operations" (e.g. telling the editor to solve after a variable), the syntax tree is then parsed by the parser. This could lead to syntax/semantic errors, which are then propagated and displayed accordingly in a nice way in the editor.
 - If the parsing succeeds, the parser spits out a list of sage expressions that are then sent to the engine via HTTP (a simple HTTP client is used).
 - The engine simply evaluates the expressions and returns a list of results.
-- Because the engine will not be available outside of the local network and everything will be hosted on one single server, using HTTP for the communication is fine and the inputs that the engine receives can be assumed to be correctly parsed and safe (sanitized if necessary). No authentication is needed between the engine and the NextJS project.
-- The database stores the user's documents including all the mathematical expressions in it (including the map defining where these are found in the document). This means that ONLY the NextJS app ever communicates with the database.
+- Because the engine will not be available outside of the local network and everything will be hosted on one single server, using HTTP for the communication is fine and the inputs that the engine receives can be assumed to be correctly parsed and safe (sanitized if necessary). No authentication is needed between the engine and the Next.js project.
+- The database stores the user's documents including all the mathematical expressions in it (including the map defining where these are found in the document). This means that ONLY the Next.js app ever communicates with the database.
